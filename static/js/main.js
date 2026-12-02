@@ -1,53 +1,75 @@
+// ===== REDUCED MOTION CHECK =====
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // ===== NEURAL NETWORK BACKGROUND =====
 const canvas = document.getElementById('neural-canvas');
-const ctx = canvas.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
 
 let nodes = [];
 let animFrame;
+let lastScrollY = window.scrollY || 0;
+let scrollVelocity = 0;
+
+window.addEventListener(
+  'scroll',
+  () => {
+    const currentY = window.scrollY || 0;
+    scrollVelocity += (currentY - lastScrollY) * 0.16;
+    scrollVelocity = Math.max(-18, Math.min(18, scrollVelocity));
+    lastScrollY = currentY;
+  },
+  { passive: true }
+);
 
 function resizeCanvas() {
+  if (!canvas) return;
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 }
 
 function createNodes() {
+  if (!canvas) return;
   nodes = [];
-  const count = Math.floor((canvas.width * canvas.height) / 18000);
+  const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 24000));
   for (let i = 0; i < count; i++) {
     nodes.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 2 + 1,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      radius: Math.random() * 1.8 + 0.9,
       pulse: Math.random() * Math.PI * 2,
     });
   }
 }
 
-function drawNeural() {
+function drawNeuralFrame() {
+  if (!ctx || !canvas) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  const maxDist = 160;
+  if (!prefersReducedMotion) {
+    scrollVelocity *= 0.92;
+  }
 
-  nodes.forEach((node, i) => {
-    // Move
-    node.x += node.vx;
-    node.y += node.vy;
-    node.pulse += 0.02;
+  const maxDist = 150;
+  for (let i = 0; i < nodes.length; i++) {
+    const node = nodes[i];
+    if (!prefersReducedMotion) {
+      node.x += node.vx;
+      node.y += node.vy - scrollVelocity * 0.25;
+      node.pulse += 0.018 + Math.min(0.03, Math.abs(scrollVelocity) * 0.002);
 
-    // Bounce
-    if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
-    if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+      if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+      if (node.y < 0) node.y = canvas.height;
+      if (node.y > canvas.height) node.y = 0;
+    }
 
-    // Draw node
-    const pulseRadius = node.radius + Math.sin(node.pulse) * 0.8;
+    const pulseRadius = node.radius + Math.sin(node.pulse) * 0.6;
     ctx.beginPath();
     ctx.arc(node.x, node.y, pulseRadius, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(212, 175, 55, ${0.4 + Math.sin(node.pulse) * 0.2})`;
+    ctx.fillStyle = `rgba(245, 184, 29, ${0.32 + Math.sin(node.pulse) * 0.16})`;
     ctx.fill();
 
-    // Draw connections
     for (let j = i + 1; j < nodes.length; j++) {
       const other = nodes[j];
       const dx = node.x - other.x;
@@ -55,50 +77,59 @@ function drawNeural() {
       const dist = Math.sqrt(dx * dx + dy * dy);
 
       if (dist < maxDist) {
-        const alpha = (1 - dist / maxDist) * 0.25;
+        const alpha = (1 - dist / maxDist) * 0.18;
         ctx.beginPath();
         ctx.moveTo(node.x, node.y);
         ctx.lineTo(other.x, other.y);
-        ctx.strokeStyle = `rgba(212, 175, 55, ${alpha})`;
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = `rgba(245, 184, 29, ${alpha})`;
+        ctx.lineWidth = 0.7;
         ctx.stroke();
       }
     }
-  });
-
-  animFrame = requestAnimationFrame(drawNeural);
+  }
 }
 
-window.addEventListener('resize', () => {
+function drawNeural() {
+  drawNeuralFrame();
+  if (!prefersReducedMotion) {
+    animFrame = requestAnimationFrame(drawNeural);
+  }
+}
+
+if (canvas && ctx) {
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    createNodes();
+    if (prefersReducedMotion) drawNeuralFrame();
+  });
+
   resizeCanvas();
   createNodes();
-});
-
-resizeCanvas();
-createNodes();
-drawNeural();
+  drawNeural();
+}
 
 // ===== FLOATING PARTICLES =====
 function createParticles() {
+  if (prefersReducedMotion) return;
   const container = document.body;
-  const count = 20;
+  const count = 18;
 
   for (let i = 0; i < count; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
-    const size = Math.random() * 3 + 1;
+    const size = Math.random() * 3 + 1.2;
     const left = Math.random() * 100;
-    const duration = Math.random() * 15 + 10;
+    const duration = Math.random() * 15 + 11;
     const delay = Math.random() * 10;
-    const gold = Math.random() > 0.5;
+    const gold = Math.random() > 0.35;
 
     p.style.cssText = `
       width: ${size}px;
       height: ${size}px;
       left: ${left}%;
       bottom: -10px;
-      background: ${gold ? 'rgba(212,175,55,0.6)' : 'rgba(255,140,0,0.5)'};
-      box-shadow: 0 0 ${size * 3}px ${gold ? 'rgba(212,175,55,0.8)' : 'rgba(255,140,0,0.7)'};
+      background: ${gold ? 'rgba(245,184,29,0.65)' : 'rgba(255,224,102,0.55)'};
+      box-shadow: 0 0 ${size * 3}px ${gold ? 'rgba(245,184,29,0.85)' : 'rgba(255,224,102,0.75)'};
       animation-duration: ${duration}s;
       animation-delay: ${delay}s;
     `;
@@ -110,43 +141,94 @@ createParticles();
 
 // ===== NAVBAR SCROLL EFFECT =====
 const navbar = document.querySelector('.navbar');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-});
+if (navbar) {
+  const onScroll = () => {
+    if (window.scrollY > 36) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
 // ===== HAMBURGER MENU =====
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
 
-if (hamburger) {
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
+function closeMobileMenu() {
+  if (!hamburger || !navLinks) return;
+  navLinks.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeMobileMenu();
+      hamburger.focus();
+    }
   });
 }
 
-// ===== ACTIVE NAV LINK =====
-const currentPath = window.location.pathname;
-document.querySelectorAll('.nav-links a').forEach(link => {
-  const href = link.getAttribute('href');
-  if (href === currentPath || (currentPath === '/' && href === '/')) {
+// ===== ACTIVE NAV LINK & SMOOTH SCROLL =====
+const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+document.querySelectorAll('.nav-links a[data-nav], .nav-connect-btn').forEach((link) => {
+  const target = (link.getAttribute('data-nav') || link.getAttribute('href') || '').replace(/\/+$/, '') || '/';
+  if (target === currentPath) {
     link.classList.add('active');
+    link.setAttribute('aria-current', 'page');
+  }
+
+  // Smooth scroll when clicking HOME while already on '/'
+  if (target === '/' && currentPath === '/') {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
   }
 });
 
 // ===== FADE IN ON SCROLL =====
 const fadeEls = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(el => {
-    if (el.isIntersecting) {
-      el.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1 });
-
-fadeEls.forEach(el => observer.observe(el));
-
-
+if (fadeEls.length > 0) {
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    fadeEls.forEach((el) => el.classList.add('visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.style.getPropertyValue('--delay');
+            if (delay) {
+              entry.target.style.transitionDelay = delay;
+            }
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    fadeEls.forEach((el) => observer.observe(el));
+  }
+}

@@ -1,8 +1,20 @@
+import os
 from flask import Flask, render_template, request, jsonify
 import smtplib
 from email.mime.text import MIMEText
+from projects_data import get_projects_context
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'static'),
+)
+
+
+@app.context_processor
+def inject_projects():
+    return get_projects_context()
 
 @app.route('/')
 def home():

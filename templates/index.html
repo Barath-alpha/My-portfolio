@@ -1,82 +1,182 @@
 {% extends "base.html" %}
 {% set page_css = "home" %}
 
-{% block title %}Barath M | AI & Data Science Portfolio{% endblock %}
+{% block title %}Barath M | Full Stack Developer &amp; AI Portfolio{% endblock %}
+{% block description %}Barath M - Google Student Ambassador and Full Stack Developer. Motivated student with a strong foundation in Python and Machine Learning.{% endblock %}
+
+{% block head_pre %}
+<script>
+  (function () {
+    try {
+      var played = sessionStorage.getItem('portfolio_open_played_v2') === '1';
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (played || reduced) {
+        document.documentElement.classList.add('intro-done');
+      } else {
+        document.documentElement.classList.add('intro-active');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('intro-done');
+    }
+  })();
+</script>
+{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/skills.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/projects.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/certifications.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/experience.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}" />
+{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <div class="hero-left">
-        <div class="hero-greeting fade-in">
-            <span class="greeting-badge">⚡ Available for Opportunities</span>
-        </div>
-        <h1 class="hero-headline fade-in">
-            Hello, I'm<br />
-            <span class="gold-text">Barath M</span>
-        </h1>
-        <p class="hero-sub fade-in">Student in (B.Tech:ArtificialIntelligence and DataScience) <br> <br> Full Stack
-            Developer.</p>
-        <p class="hero-bio fade-in">
-            Motivated student with a strong foundation in Python and Machine Learning.
-            Passionate about building AI-driven solutions and scalable web applications.
-        </p>
-        <div class="hero-cta fade-in">
-            <a href="/projects" class="btn-gold"><span>View My Work</span> <span>→</span></a>
-            <a href="/contact" class="btn-outline">Get In Touch</a>
-        </div>
-        <div class="hero-stats fade-in">
-            <div class="stat">
-                <span class="stat-num gold-text">22x</span>
-                <span class="stat-label">Hackathons</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-                <span class="stat-num gold-text">50x</span>
-                <span class="stat-label">Projects</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-                <span class="stat-num gold-text">20x</span>
-                <span class="stat-label">Certifications</span>
-            </div>
-        </div>
+<!-- Fixed Scroll-Reactive Golden Background Layer (animates as user scrolls through sections) -->
+<div class="scroll-bg-fx" aria-hidden="true">
+  <div class="scroll-orb scroll-orb-1"></div>
+  <div class="scroll-orb scroll-orb-2"></div>
+  <div class="scroll-orb scroll-orb-3"></div>
+  <div class="scroll-streak scroll-streak-1"></div>
+  <div class="scroll-streak scroll-streak-2"></div>
+</div>
+
+<section id="home" class="hero-stage hero-banner-stage">
+  <h1 class="sr-only">Barath M - Google Student Ambassador and Full Stack Developer</h1>
+  <!-- Opening Animation Video Layer (plays once behind interactive top navbar, then settles into stable homepage) -->
+  <div id="intro-overlay" class="open-video-layer" aria-hidden="true">
+    <video
+      id="intro-video"
+      class="open-video"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+    >
+      <source src="{{ url_for('static', filename='videos/intro.mp4') }}" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Uploaded Hero Photo with Exact Overlaid Working Buttons -->
+  <div class="hero-banner-shell hero-anim" style="--delay: 0.08s">
+    <div class="hero-banner-frame">
+      <img
+        src="{{ url_for('static', filename='images/hero-banner.jpg') }}"
+        alt="Barath M - Google Student Ambassador and Full Stack Developer"
+        class="hero-banner-img"
+        loading="eager"
+        decoding="async"
+      />
+
+      <!-- Primary CTA: View My Work -> Projects Section -->
+      <a
+        href="/projects"
+        data-section="projects"
+        class="hero-hotspot hotspot-work"
+        aria-label="View My Work - Scroll to Projects section"
+        title="View My Work"
+      ></a>
+
+      <!-- Secondary CTA: Get In Touch -> Contact Section -->
+      <a
+        href="/contact"
+        data-section="contact"
+        class="hero-hotspot hotspot-contact"
+        aria-label="Get In Touch - Scroll to Contact section"
+        title="Get In Touch"
+      ></a>
+
+      <!-- Social Icon Hotspots -->
+      <a
+        href="https://www.linkedin.com/in/barath-mohankumar/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-hotspot hotspot-social hotspot-linkedin"
+        aria-label="LinkedIn Profile"
+        title="LinkedIn"
+      ></a>
+
+      <a
+        href="https://github.com/Barath-alpha"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-hotspot hotspot-social hotspot-github"
+        aria-label="GitHub Profile"
+        title="GitHub"
+      ></a>
+
+      <!-- TODO: Replace href below with your YouTube channel URL when ready -->
+      <a
+        href="https://www.linkedin.com/in/barath-mohankumar/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-hotspot hotspot-social hotspot-youtube"
+        aria-label="YouTube / Creator Profile"
+        title="YouTube (links to LinkedIn until channel URL is added)"
+      ></a>
+
+      <a
+        href="mailto:imbarath008@gmail.com"
+        class="hero-hotspot hotspot-social hotspot-email"
+        aria-label="Email Barath M"
+        title="Email"
+      ></a>
     </div>
 
-    <div class="hero-right fade-in">
-        <div class="hex-container">
-            <!-- Orbital rings -->
-            <div class="orbit orbit-1"></div>
-            <div class="orbit orbit-2"></div>
-            <div class="orbit orbit-3"></div>
-            <!-- Orbit dots -->
-            <div class="orbit-dot dot-1"></div>
-            <div class="orbit-dot dot-2"></div>
-            <div class="orbit-dot dot-3"></div>
-            <!-- Hexagonal frame -->
-            <div class="hex-frame">
-                <div class="hex-inner">
-                    <div class="hex-avatar">
-                        <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Barath M"
-                            class="hex-img">
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Floating code snippets -->
-        <div class="code-snippet snippet-1">
-            <span class="code-line"><span style="color:#D4AF37">import</span> tensorflow</span>
-            <span class="code-line"><span style="color:#FF8C00">model</span>.predict(x)</span>
-        </div>
-        <div class="code-snippet snippet-2">
-            <span class="code-line"><span style="color:#D4AF37">def</span> train():</span>
-            <span class="code-line">&nbsp;&nbsp;loss = 0.001</span>
-        </div>
-        <div class="code-snippet snippet-3">
-            <span class="code-line">accuracy: <span style="color:#D4AF37">98.7%</span></span>
-        </div>
-        <!-- Data rings -->
-        <div class="data-ring ring-outer"></div>
-        <div class="data-ring ring-inner"></div>
+    <!-- Touch-friendly controls for small mobile screens -->
+    <div class="mobile-hero-actions">
+      <div class="mobile-cta-row">
+        <a href="/projects" data-section="projects" class="hero-btn-primary">
+          <span>🚀 View My Work</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/contact" data-section="contact" class="hero-btn-secondary">
+          <span>✉ Get In Touch</span>
+        </a>
+      </div>
+      <div class="mobile-social-row" aria-label="Social Links">
+        <a href="https://www.linkedin.com/in/barath-mohankumar/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">in</a>
+        <a href="https://github.com/Barath-alpha" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/barath-mohankumar/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="YouTube / Profile">▶</a>
+        <a href="mailto:imbarath008@gmail.com" class="social-circle" aria-label="Email">✉</a>
+      </div>
     </div>
-
+  </div>
 </section>
+
+<!-- Scrolling Sections in Exact Top-Nav Sequence -->
+{% set section_heading_tag = 'h2' %}
+
+<div class="section-bridge" aria-hidden="true"></div>
+<div class="home-scroll-band">{% include "partials/about_section.html" %}</div>
+
+<div class="section-bridge" aria-hidden="true"></div>
+<div class="home-scroll-band">{% include "partials/skills_section.html" %}</div>
+
+<div class="section-bridge" aria-hidden="true"></div>
+<div class="home-scroll-band">
+  {% set show_dedicated_projects_cta = true %}
+  {% include "partials/projects_section.html" %}
+</div>
+
+<div class="section-bridge" aria-hidden="true"></div>
+<div class="home-scroll-band">{% include "partials/certifications_section.html" %}</div>
+
+<div class="section-bridge" aria-hidden="true"></div>
+<div class="home-scroll-band">{% include "partials/experience_section.html" %}</div>
+
+<div class="section-bridge" aria-hidden="true"></div>
+<div class="home-scroll-band">{% include "partials/contact_section.html" %}</div>
+{% endblock %}
+
+{% block modals %}
+{% include "partials/project_modal.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+<script src="{{ url_for('static', filename='js/skills.js') }}"></script>
+<script src="{{ url_for('static', filename='js/projects.js') }}"></script>
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
 {% endblock %}

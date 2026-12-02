@@ -62,23 +62,23 @@
 }
 
 /* ===== TIMELINE ===== */
-.timeline-container {
+.about-section .timeline-container {
     padding: 1rem 0;
 }
 
-.timeline-title {
+.about-section .timeline-title {
     font-family: 'Orbitron', sans-serif;
     font-size: 1.4rem;
     font-weight: 700;
     margin-bottom: 2.5rem;
 }
 
-.timeline {
+.about-section .timeline {
     position: relative;
     padding-left: 2rem;
 }
 
-.timeline-line {
+.about-section .timeline-line {
     position: absolute;
     left: 0;
     top: 0;
@@ -88,12 +88,14 @@
     box-shadow: 0 0 10px var(--gold-glow);
 }
 
-.timeline-item {
+.about-section .timeline-item {
+    display: block;
+    width: 100%;
     position: relative;
     margin-bottom: 2.5rem;
 }
 
-.timeline-dot {
+.about-section .timeline-dot {
     position: absolute;
     left: -2.45rem;
     top: 1.5rem;
@@ -230,8 +232,14 @@
 
 .talents-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .talents-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
 }
 
 /* HUD Card base */

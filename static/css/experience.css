@@ -14,7 +14,7 @@
    =================================================== */
 .highlights-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: 1fr;
     gap: 2rem;
     margin-bottom: 4rem;
 }
@@ -195,7 +195,7 @@
 /* ===================================================
    TIMELINE CONTAINER
    =================================================== */
-.timeline-container {
+.exp-section .timeline-container {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -204,7 +204,7 @@
 }
 
 /* ===== VERTICAL SPINE ===== */
-.timeline-spine {
+.exp-section .timeline-spine {
     position: absolute;
     left: 50%;
     top: 0;
@@ -225,7 +225,7 @@
 /* ===================================================
    TIMELINE ITEM
    =================================================== */
-.timeline-item {
+.exp-section .timeline-item {
     display: grid;
     /* Left side: card | node | empty-right */
     grid-template-columns: 1fr 60px 1fr;
@@ -235,14 +235,14 @@
 }
 
 /* card lives in column 1 (left) */
-.timeline-item .exp-card {
+.exp-section .timeline-item .exp-card {
     grid-column: 1;
     grid-row: 1;
     margin-right: 2rem;
 }
 
 /* node lives in column 2 (center) */
-.timeline-item .timeline-node {
+.exp-section .timeline-item .timeline-node {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
@@ -252,7 +252,7 @@
 
 /* ===== RIGHT-SIDE ITEMS ===== */
 /* card lives in column 3 (right) */
-.timeline-item-right .exp-card {
+.exp-section .timeline-item-right .exp-card {
     grid-column: 3;
     grid-row: 1;
     margin-right: 0;
@@ -260,7 +260,7 @@
 }
 
 /* node stays in column 2 */
-.timeline-item-right .timeline-node {
+.exp-section .timeline-item-right .timeline-node {
     grid-column: 2;
 }
 
@@ -882,24 +882,24 @@
    RESPONSIVE — TABLET (max 900px)
    =================================================== */
 @media (max-width: 900px) {
-    .timeline-container {
+    .exp-section .timeline-container {
         gap: 2.5rem;
     }
 
     /* Collapse to a single column — all cards on right of spine */
-    .timeline-spine {
+    .exp-section .timeline-spine {
         left: 28px;
     }
 
-    .timeline-item,
-    .timeline-item-right {
+    .exp-section .timeline-item,
+    .exp-section .timeline-item-right {
         grid-template-columns: 60px 1fr;
         grid-template-rows: auto;
     }
 
     /* Node moves to first column */
-    .timeline-item .timeline-node,
-    .timeline-item-right .timeline-node {
+    .exp-section .timeline-item .timeline-node,
+    .exp-section .timeline-item-right .timeline-node {
         grid-column: 1;
         grid-row: 1;
         justify-self: center;
@@ -907,8 +907,8 @@
     }
 
     /* Card moves to second column */
-    .timeline-item .exp-card,
-    .timeline-item-right .exp-card {
+    .exp-section .timeline-item .exp-card,
+    .exp-section .timeline-item-right .exp-card {
         grid-column: 2;
         grid-row: 1;
         margin-left: 0.75rem;

@@ -1,0 +1,89 @@
+<script id="projects-catalog-json" type="application/json">{{ projects | tojson }}</script>
+
+<div
+  id="project-detail-modal"
+  class="project-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-project-title"
+  hidden
+>
+  <div class="project-modal-dialog glass-card" tabindex="-1">
+    <button
+      type="button"
+      id="modal-close-btn"
+      class="project-modal-close"
+      aria-label="Close project details modal"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <div class="modal-scroll-body">
+      <!-- Visual Preview Banner -->
+      <div class="modal-preview-banner">
+        <div class="thumb-grid-bg" aria-hidden="true"></div>
+        <div class="modal-banner-content">
+          <span class="modal-project-num" id="modal-project-num">PROJECT 01</span>
+          <span class="modal-project-icon" id="modal-project-icon" aria-hidden="true">🚀</span>
+        </div>
+      </div>
+
+      <p class="modal-project-cats" id="modal-project-cats"></p>
+      <h2 class="modal-project-title gold-text" id="modal-project-title"></h2>
+      <p class="modal-project-full-desc" id="modal-project-full-desc"></p>
+
+      <div class="modal-info-grid">
+        <div class="modal-info-block">
+          <h3 class="modal-block-heading">Problem Statement</h3>
+          <p id="modal-problem-statement"></p>
+        </div>
+        <div class="modal-info-block">
+          <h3 class="modal-block-heading">Proposed Solution</h3>
+          <p id="modal-proposed-solution"></p>
+        </div>
+      </div>
+
+      <div class="modal-info-block modal-features-block">
+        <h3 class="modal-block-heading">Key Features &amp; Highlights</h3>
+        <ul class="modal-features-list" id="modal-features-list"></ul>
+      </div>
+
+      <div class="modal-info-block">
+        <h3 class="modal-block-heading">Project Objective</h3>
+        <p id="modal-project-objective"></p>
+      </div>
+
+      <div class="modal-info-block">
+        <h3 class="modal-block-heading">Technologies Used</h3>
+        <div class="project-tags modal-tech-tags" id="modal-tech-tags"></div>
+      </div>
+
+      <div class="modal-note-box" id="modal-note-box" hidden>
+        <span id="modal-note-text"></span>
+      </div>
+
+      <div class="modal-actions-row" id="modal-actions-row" hidden>
+        <a
+          id="modal-github-link"
+          class="btn-gold"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          <span>View on GitHub</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          id="modal-live-link"
+          class="btn-outline"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          <span>Live Demo</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
