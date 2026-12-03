@@ -208,7 +208,62 @@ document.querySelectorAll('.nav-links a[data-nav], .nav-connect-btn').forEach((l
   }
 });
 
-// ===== FADE IN ON SCROLL =====
+// ===== GLOBAL SCROLL PROGRESS BAR =====
+let mainScrollTicking = false;
+function syncScrollProgress() {
+  mainScrollTicking = false;
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+  document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+}
+
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!mainScrollTicking) {
+      mainScrollTicking = true;
+      requestAnimationFrame(syncScrollProgress);
+    }
+  },
+  { passive: true }
+);
+syncScrollProgress();
+
+// ===== SECTION HEADER SWEEP & STAGGERED FADE-IN ON SCROLL =====
+const sectionHeaders = document.querySelectorAll('.section-header');
+if (sectionHeaders.length > 0) {
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    sectionHeaders.forEach((h) => h.classList.add('header-visible'));
+  } else {
+    const headerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('header-visible');
+            headerObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    sectionHeaders.forEach((h) => {
+      h.classList.add('scroll-header');
+      headerObserver.observe(h);
+    });
+  }
+}
+
+// Auto-stagger sibling .fade-in items inside grids
+document.querySelectorAll('.talents-grid, .skills-grid, .certs-grid, .projects-showcase-grid, .projects-stats-bar, .contact-info').forEach((container) => {
+  const children = container.querySelectorAll(':scope > .fade-in');
+  children.forEach((child, idx) => {
+    if (!child.style.getPropertyValue('--delay')) {
+      child.style.setProperty('--delay', `${(idx % 6) * 0.07}s`);
+    }
+  });
+});
+
 const fadeEls = document.querySelectorAll('.fade-in');
 if (fadeEls.length > 0) {
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -227,8 +282,23 @@ if (fadeEls.length > 0) {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
     );
     fadeEls.forEach((el) => observer.observe(el));
   }
+}
+
+// ===== GOLDEN CURSOR SPOTLIGHT ON GLASS CARDS =====
+if (!prefersReducedMotion) {
+  document.addEventListener(
+    'mousemove',
+    (e) => {
+      const card = e.target.closest ? e.target.closest('.glass-card') : null;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    },
+    { passive: true }
+  );
 }

@@ -300,6 +300,34 @@ html.intro-done .hero-anim {
   transform: translate3d(calc(var(--scroll-progress, 0) * 10vw), calc(var(--scroll-progress, 0) * -24vh), 0);
 }
 
+.scroll-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(245, 184, 29, 0.16);
+  box-shadow: 0 0 30px rgba(245, 184, 29, 0.06);
+  will-change: transform;
+}
+
+.scroll-ring-1 {
+  top: 18%;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * -28vh), 0)
+    rotate(calc(var(--scroll-progress, 0) * 180deg));
+}
+
+.scroll-ring-2 {
+  bottom: 12%;
+  left: -140px;
+  width: 440px;
+  height: 440px;
+  border-style: solid;
+  border-color: rgba(245, 184, 29, 0.1);
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * -20vh), 0)
+    rotate(calc(var(--scroll-progress, 0) * -150deg));
+}
+
 .scroll-streak {
   position: absolute;
   height: 2px;
@@ -322,20 +350,80 @@ html.intro-done .hero-anim {
   transform: rotate(-24deg) translate3d(calc(var(--scroll-progress, 0) * -32vw), calc(var(--scroll-progress, 0) * -16vh), 0);
 }
 
-/* ===== MULTI-SECTION SCROLLING FLOW ===== */
+/* ===== MULTI-SECTION SCROLLING FLOW & TRANSITIONS ===== */
 .section-bridge {
   position: relative;
-  z-index: 1;
-  width: min(88%, 1100px);
-  height: 1px;
+  z-index: 2;
+  width: min(88%, 1120px);
+  height: 2px;
   margin: 0 auto;
-  background: linear-gradient(90deg, transparent, rgba(245, 184, 29, 0.45), rgba(255, 224, 102, 0.7), rgba(245, 184, 29, 0.45), transparent);
-  box-shadow: 0 0 16px rgba(245, 184, 29, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-bridge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 184, 29, 0.5),
+    rgba(255, 224, 102, 0.9),
+    rgba(245, 184, 29, 0.5),
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(245, 184, 29, 0.38);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-bridge.bridge-visible::before {
+  transform: scaleX(1);
+}
+
+.bridge-diamond {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #060608;
+  border: 1px solid rgba(245, 184, 29, 0.65);
+  color: var(--gold-bright);
+  font-size: 0.72rem;
+  box-shadow: 0 0 16px rgba(245, 184, 29, 0.5);
+  opacity: 0;
+  transform: scale(0.4) rotate(-90deg);
+  transition:
+    opacity 0.6s ease 0.25s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.section-bridge.bridge-visible .bridge-diamond {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 
 .home-scroll-band {
   position: relative;
   z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.985);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.home-scroll-band.band-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .home-scroll-band > section {
@@ -346,7 +434,16 @@ html.intro-done .hero-anim {
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-orb,
+  .scroll-ring,
   .scroll-streak {
     transform: none !important;
+  }
+
+  .section-bridge::before,
+  .bridge-diamond,
+  .home-scroll-band {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
