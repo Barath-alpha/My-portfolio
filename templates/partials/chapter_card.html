@@ -1,0 +1,35 @@
+<div
+  id="chapter-{{ chapter_target }}"
+  class="chapter-card-stage"
+  data-chapter-for="{{ chapter_target }}"
+  data-chapter-num="{{ chapter_num }}"
+  data-chapter-title="{{ chapter_title }}"
+  data-chapter-sub="{{ chapter_sub }}"
+  data-chapter-icon="{{ chapter_icon }}"
+  aria-hidden="true"
+>
+  <div class="chapter-rail chapter-rail-left"></div>
+
+  <div class="chapter-card glass-card">
+    <div class="chapter-sweep"></div>
+    <span class="chapter-num-bg">{{ chapter_num }}</span>
+
+    <span class="chapter-corner cc-tl"></span>
+    <span class="chapter-corner cc-tr"></span>
+    <span class="chapter-corner cc-bl"></span>
+    <span class="chapter-corner cc-br"></span>
+
+    <div class="chapter-card-inner">
+      <div class="chapter-icon-orb">
+        <span class="chapter-icon">{{ chapter_icon }}</span>
+      </div>
+      <div class="chapter-meta">
+        <span class="chapter-kicker">SECTION {{ chapter_num }}</span>
+        <h3 class="chapter-title gold-text">{{ chapter_title }}</h3>
+        <p class="chapter-sub">{{ chapter_sub }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter-rail chapter-rail-right"></div>
+</div>

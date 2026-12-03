@@ -103,12 +103,16 @@
     });
   }
 
-  // ===== SECTION-TO-SECTION BRIDGE & BAND REVEALS =====
+  // ===== CHAPTER TITLE CARDS, BRIDGES & BAND REVEALS (ANIMATE ONCE) =====
   const bridges = document.querySelectorAll('.section-bridge');
+  const chapterCards = document.querySelectorAll('.chapter-card-stage');
   const scrollBands = document.querySelectorAll('.home-scroll-band');
+  const chapterCurtain = document.getElementById('chapter-curtain');
+  let curtainTimer = null;
 
   if (reducedMotion || !('IntersectionObserver' in window)) {
     bridges.forEach((b) => b.classList.add('bridge-visible'));
+    chapterCards.forEach((c) => c.classList.add('chapter-entered'));
     scrollBands.forEach((band) => band.classList.add('band-visible'));
   } else {
     const revealOnceObserver = new IntersectionObserver(
@@ -117,17 +121,54 @@
           if (!entry.isIntersecting) return;
           if (entry.target.classList.contains('section-bridge')) {
             entry.target.classList.add('bridge-visible');
+          } else if (entry.target.classList.contains('chapter-card-stage')) {
+            entry.target.classList.add('chapter-entered');
           } else if (entry.target.classList.contains('home-scroll-band')) {
             entry.target.classList.add('band-visible');
           }
           revealOnceObserver.unobserve(entry.target);
         });
       },
-      { threshold: 0.04, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -30px 0px' }
     );
 
     bridges.forEach((b) => revealOnceObserver.observe(b));
+    chapterCards.forEach((c) => revealOnceObserver.observe(c));
     scrollBands.forEach((band) => revealOnceObserver.observe(band));
+  }
+
+  function showChapterCurtain(chapterEl, onReady) {
+    if (!chapterCurtain || !chapterEl || reducedMotion) {
+      onReady();
+      return;
+    }
+
+    clearTimeout(curtainTimer);
+    const num = chapterEl.getAttribute('data-chapter-num') || '';
+    const title = chapterEl.getAttribute('data-chapter-title') || '';
+    const sub = chapterEl.getAttribute('data-chapter-sub') || '';
+    const icon = chapterEl.getAttribute('data-chapter-icon') || '⚡';
+
+    document.getElementById('curtain-kicker').textContent = `SECTION ${num}`;
+    document.getElementById('curtain-icon').textContent = icon;
+    document.getElementById('curtain-title').textContent = title;
+    document.getElementById('curtain-sub').textContent = sub;
+
+    chapterCurtain.hidden = false;
+    requestAnimationFrame(() => {
+      chapterCurtain.classList.add('is-active');
+    });
+
+    setTimeout(() => {
+      onReady();
+    }, 240);
+
+    curtainTimer = setTimeout(() => {
+      chapterCurtain.classList.remove('is-active');
+      setTimeout(() => {
+        chapterCurtain.hidden = true;
+      }, 280);
+    }, 640);
   }
 
   function scrollToSection(sectionId) {
@@ -135,6 +176,7 @@
     if (!targetEl) return;
     if (!completed) finishOpenAnimation();
 
+    const chapterEl = document.getElementById(`chapter-${sectionId}`);
     const parentBand = targetEl.closest('.home-scroll-band');
     if (parentBand) {
       parentBand.classList.add('band-visible');
@@ -142,10 +184,22 @@
 
     if (sectionId === 'home') {
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
-    } else {
-      targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      setActiveNav('home');
+      return;
     }
-    setActiveNav(sectionId);
+
+    const scrollTarget = chapterEl || targetEl;
+    const performScroll = () => {
+      if (chapterEl) chapterEl.classList.add('chapter-entered');
+      scrollTarget.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      setActiveNav(sectionId);
+    };
+
+    if (chapterEl) {
+      showChapterCurtain(chapterEl, performScroll);
+    } else {
+      performScroll();
+    }
   }
 
   // Intercept top nav links & hero CTA links on '/' to smoothly scroll through sections

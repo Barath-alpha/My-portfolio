@@ -149,30 +149,52 @@
 <!-- Scrolling Sections in Exact Top-Nav Sequence -->
 {% set section_heading_tag = 'h2' %}
 
-<div class="section-bridge" aria-hidden="true"><span class="bridge-diamond">◆</span></div>
+{% set chapter_num = '01' %}{% set chapter_title = 'ABOUT ME' %}{% set chapter_sub = 'Identity, Education Timeline & Athletics' %}{% set chapter_icon = '👤' %}{% set chapter_target = 'about' %}
+{% include "partials/chapter_card.html" %}
 <div class="home-scroll-band">{% include "partials/about_section.html" %}</div>
 
-<div class="section-bridge" aria-hidden="true"><span class="bridge-diamond">◆</span></div>
+{% set chapter_num = '02' %}{% set chapter_title = 'SKILLS & ARSENAL' %}{% set chapter_sub = 'Languages, Systems, AI & LLMs' %}{% set chapter_icon = '⚡' %}{% set chapter_target = 'skills' %}
+{% include "partials/chapter_card.html" %}
 <div class="home-scroll-band">{% include "partials/skills_section.html" %}</div>
 
-<div class="section-bridge" aria-hidden="true"><span class="bridge-diamond">◆</span></div>
+{% set chapter_num = '03' %}{% set chapter_title = 'MY PROJECTS' %}{% set chapter_sub = '21+ Real-World AI, Automation & Web Solutions' %}{% set chapter_icon = '🚀' %}{% set chapter_target = 'projects' %}
+{% include "partials/chapter_card.html" %}
 <div class="home-scroll-band">
   {% set show_dedicated_projects_cta = true %}
   {% include "partials/projects_section.html" %}
 </div>
 
-<div class="section-bridge" aria-hidden="true"><span class="bridge-diamond">◆</span></div>
+{% set chapter_num = '04' %}{% set chapter_title = 'CERTIFICATIONS' %}{% set chapter_sub = '40+ Hackathons & Verified Credentials' %}{% set chapter_icon = '🏆' %}{% set chapter_target = 'certifications' %}
+{% include "partials/chapter_card.html" %}
 <div class="home-scroll-band">{% include "partials/certifications_section.html" %}</div>
 
-<div class="section-bridge" aria-hidden="true"><span class="bridge-diamond">◆</span></div>
+{% set chapter_num = '05' %}{% set chapter_title = 'EXPERIENCE' %}{% set chapter_sub = 'Google Student Ambassador & Engineering Internships' %}{% set chapter_icon = '💼' %}{% set chapter_target = 'experience' %}
+{% include "partials/chapter_card.html" %}
 <div class="home-scroll-band">{% include "partials/experience_section.html" %}</div>
 
-<div class="section-bridge" aria-hidden="true"><span class="bridge-diamond">◆</span></div>
+{% set chapter_num = '06' %}{% set chapter_title = 'CONTACT' %}{% set chapter_sub = 'Collaborations, Internships & Opportunities' %}{% set chapter_icon = '✉️' %}{% set chapter_target = 'contact' %}
+{% include "partials/chapter_card.html" %}
 <div class="home-scroll-band">{% include "partials/contact_section.html" %}</div>
 {% endblock %}
 
 {% block modals %}
 {% include "partials/project_modal.html" %}
+
+<!-- Attractive Animated Chapter Transition Curtain (on nav click) -->
+<div id="chapter-curtain" class="chapter-curtain" aria-hidden="true" hidden>
+  <div class="curtain-beam"></div>
+  <div class="curtain-card">
+    <span class="chapter-corner cc-tl"></span>
+    <span class="chapter-corner cc-tr"></span>
+    <span class="chapter-corner cc-bl"></span>
+    <span class="chapter-corner cc-br"></span>
+    <span class="curtain-kicker" id="curtain-kicker">SECTION 01</span>
+    <div class="curtain-icon" id="curtain-icon">⚡</div>
+    <div class="curtain-title gold-text" id="curtain-title">ABOUT ME</div>
+    <div class="curtain-sub" id="curtain-sub">Identity, Education Timeline &amp; Athletics</div>
+    <div class="curtain-line"></div>
+  </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
