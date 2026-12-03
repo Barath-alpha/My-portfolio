@@ -71,8 +71,12 @@
 
         <!-- Contact Form -->
         <div class="contact-form-wrapper fade-in">
-            <form class="contact-form glass-card" id="contact-form">
+            <form class="contact-form glass-card" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                 <h2 class="form-title gold-text">Send a Message</h2>
+
+                <input type="hidden" name="access_key" value="fe6c774e-d00b-4dbe-8b7b-f5eda23179fd" />
+                <input type="hidden" name="from_name" value="Barath M Portfolio" />
+                <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
 
                 <div class="form-group">
                     <label for="name">Your Name</label>

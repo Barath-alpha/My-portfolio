@@ -15,32 +15,39 @@
       status.textContent = '';
     }
 
-    const data = {
-      name: document.getElementById('name').value,
-      email: document.getElementById('email').value,
-      message: document.getElementById('message').value,
-    };
+    const formData = new FormData(this);
+    const subjectVal = (formData.get('subject') || '').toString().trim();
+    if (!subjectVal) {
+      formData.set('subject', 'New Contact Message from Portfolio');
+    }
 
     try {
-      const res = await fetch('/send-message', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
       });
-      await res.json();
-      if (status) {
-        status.className = 'form-status success';
-        status.textContent = "✓ Message sent successfully! I'll get back to you soon.";
+
+      const result = await res.json();
+      if (res.ok && result.success) {
+        if (status) {
+          status.className = 'form-status success';
+          status.textContent = "✓ Message sent successfully! I'll get back to you soon.";
+        }
+        this.reset();
+      } else {
+        throw new Error(result.message || 'Submission failed');
       }
-      this.reset();
     } catch (err) {
       if (status) {
         status.className = 'form-status error';
-        status.textContent = '✗ Something went wrong. Please try emailing directly.';
+        status.textContent = '✗ Could not send message right now. Please try emailing directly.';
       }
+    } finally {
+      if (btn) btn.disabled = false;
+      if (btnLabel) btnLabel.textContent = 'Send Message';
     }
-
-    if (btn) btn.disabled = false;
-    if (btnLabel) btnLabel.textContent = 'Send Message';
   });
 })();
